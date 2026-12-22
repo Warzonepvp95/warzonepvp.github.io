@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101315">
+<title>WARZONE PVP | Rust Survival</title>
+<style>
+:root{--bg:#0c1011;--panel:#151b1c;--panel2:#1c2424;--text:#f1f3ee;--muted:#a4aeaa;--red:#d94b36;--orange:#e38b3c;--line:#34403d;--green:#9dbb72}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:1px solid #ffffff20;background:#090d0dcc;backdrop-filter:blur(12px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:950;letter-spacing:2px;font-size:1.2rem}.brand span{color:var(--red)}nav{display:flex;gap:25px;color:#d0d6d1;font-size:.82rem;font-weight:750;letter-spacing:1px;text-transform:uppercase}nav a:hover{color:var(--orange)}
+.hero{min-height:690px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#080c0deF 0%,#0a0e0dcc 48%,#0a0e0d55 100%),linear-gradient(0deg,var(--bg),transparent 45%),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2000&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 60%,#d94b3612 60%);pointer-events:none}.hero-content{position:relative;z-index:1;padding:145px 0 90px;max-width:760px}
+.eyebrow{color:var(--orange);font-size:.76rem;font-weight:900;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(3.4rem,9vw,7rem);line-height:.88;letter-spacing:-4px;margin:18px 0;text-transform:uppercase;font-weight:1000}.hero h1 span{color:var(--red)}.lead{font-size:1.1rem;color:#c5ceca;max-width:570px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin:30px 0}.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:.78rem;border:1px solid var(--red);background:var(--red);color:white;clip-path:polygon(0 0,100% 0,100% 75%,91% 100%,0 100%);transition:.2s}.btn:hover{filter:brightness(1.15);transform:translateY(-2px)}.btn.secondary{background:#111918aa;border-color:#68736e}
+.status{display:flex;align-items:center;gap:9px;color:#c1cbc5;font-size:.8rem;font-weight:750;letter-spacing:1px;text-transform:uppercase}.dot{height:8px;width:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+section{padding:82px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:30px}.kicker{color:var(--red);font-size:.72rem;font-weight:900;letter-spacing:2.5px;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1;margin:8px 0 0;text-transform:uppercase;letter-spacing:-1.5px}.section-head p{max-width:450px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.tile{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);padding:23px;min-height:155px;position:relative;overflow:hidden}.tile:after{content:"";position:absolute;width:70px;height:70px;border:1px solid #ffffff0c;right:-20px;bottom:-20px;transform:rotate(45deg)}.tile .num{color:var(--red);font-size:.7rem;font-weight:900;letter-spacing:2px}.tile h3{font-size:1.15rem;text-transform:uppercase;margin:12px 0 5px}.tile p{color:var(--muted);font-size:.88rem;margin:0}
+.info{background:#111718;border-block:1px solid #26302e}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.info-card{background:var(--panel);border:1px solid var(--line);padding:28px}.info-card h3{margin:0 0 18px;text-transform:uppercase}.detail{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid #ffffff12;font-size:.9rem}.detail:last-child{border:0}.detail span:first-child{color:var(--muted)}.detail strong{text-align:right}.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule{padding:17px;background:var(--panel);border-left:3px solid var(--red)}.rule strong{display:block;text-transform:uppercase;font-size:.9rem}.rule small{color:var(--muted)}
+.join{background:linear-gradient(100deg,#241613,#151a19 65%);border-block:1px solid #503027;text-align:center}.join h2{font-size:clamp(2.4rem,6vw,4.5rem);text-transform:uppercase;line-height:.95;margin:10px 0 18px}.join p{color:#c1c9c4;max-width:600px;margin:0 auto}
+footer{padding:28px 0;color:#82908a;font-size:.78rem}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:#dfe5df;letter-spacing:2px}
+.notice{font-size:.76rem;color:#8e9993;margin-top:16px}
+@media(max-width:800px){nav{gap:12px;font-size:.68rem}.grid{grid-template-columns:1fr 1fr}.info-grid{grid-template-columns:1fr}.hero{min-height:630px}}
+@media(max-width:520px){.nav{height:auto;min-height:72px;align-items:flex-start;padding:17px 0;flex-direction:column}nav{flex-wrap:wrap}.hero h1{letter-spacing:-2px}.grid,.rules{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#top">WARZONE<span> PVP</span></a><nav><a href="#features">Features</a><a href="#rules">Rules</a><a href="#server">Server</a><a href="#community">Discord</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap hero-content">
+<div class="eyebrow">Rust • Survival • Domination</div>
+<h1>Enter the<br><span>Warzone.</span></h1>
+<p class="lead">Build your base. Gear up. Defend what’s yours. Warzone PvP is built for players who want relentless action, unrestricted conflict and raids around the clock.</p>
+<div class="actions"><a class="btn" href="#server">Connect to server</a><a class="btn secondary" href="#community">Join the community</a></div>
+<div class="status"><i class="dot"></i> 24/7 PvP · Raiding always on · 8-player teams</div>
+</div></section>
+<section id="features"><div class="wrap"><div class="section-head"><div><div class="kicker">No safe hours. No easy wins.</div><h2>Survive the fight</h2></div><p>Warzone is designed around high-stakes Rust gameplay. Make allies, build smart and be ready to defend your loot.</p></div>
+<div class="grid">
+<div class="tile"><div class="num">01 / COMBAT</div><h3>Full PvP</h3><p>Open conflict. Fight for every advantage.</p></div>
+<div class="tile"><div class="num">02 / RAIDING</div><h3>24/7 Raids</h3><p>Online and offline raiding are both part of the battlefield.</p></div>
+<div class="tile"><div class="num">03 / TEAMS</div><h3>8-Man Teams</h3><p>Squad up with a team of up to eight players.</p></div>
+<div class="tile"><div class="num">04 / WORLD</div><h3>Custom Map</h3><p>Explore a custom-built Rust world made for the server.</p></div>
+</div></div></section>
+<section class="info" id="server"><div class="wrap" style="max-width:850px;text-align:center">
+<div class="kicker">Your next wipe starts here</div>
+<h2 style="font-size:clamp(2.5rem,6vw,4.5rem);line-height:.98;text-transform:uppercase;margin:14px 0 18px">Get in.<br>Gear up.<br>Go to war.</h2>
+<p style="color:var(--muted);max-width:620px;margin:0 auto 24px">Join the Warzone. Launch Rust and connect directly with one click. Your server address stays out of sight on the page.</p>
+<a class="btn" href="steam://run/252490//+connect%20174.91.29.81:28015">JOIN SERVER</a>
+<div class="status" style="justify-content:center;margin-top:22px;flex-wrap:wrap"> <i class="dot"></i> WARZONE PVP · 8-PLAYER TEAMS · 24/7 RAIDS</div>
+</div></section>
+<section id="rules"><div class="wrap"><div class="section-head"><div><div class="kicker">Know the battlefield</div><h2>Core server rules</h2></div><p>These are the server settings currently planned for Warzone PvP. Add any additional community rules here.</p></div>
+<div class="rules"><div class="rule"><strong>Full PvP</strong><small>PvP is unrestricted.</small></div><div class="rule"><strong>24/7 Raiding</strong><small>Online and offline raids are allowed.</small></div><div class="rule"><strong>8-player team limit</strong><small>Teams are limited to eight players.</small></div><div class="rule"><strong>Play fair</strong><small>Cheating, exploiting and malicious conduct should be reported to staff.</small></div></div>
+</div></section>
+<section class="join" id="community"><div class="wrap"><div class="kicker">Find your squad</div><h2>Join the<br>community.</h2><p>Get server announcements, wipe information, updates and connect with other Warzone PvP players.</p><div class="actions" style="justify-content:center"><a class="btn" href="https://discord.gg/YOUR_INVITE_CODE">Join our Discord</a></div><p class="notice">Replace YOUR_INVITE_CODE with your real Discord invite before publishing.</p></div></section>
+</main>
+<footer><div class="wrap foot"><strong>WARZONE PVP</strong><span>Rust is a trademark of Facepunch Studios. This is an independent community server.</span><span>© 2026 Warzone PvP</span></div></footer>
+</body></html>
